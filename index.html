@@ -6,134 +6,378 @@
 <title>Tangazo la Nafasi za Kazi Bandarini Dar es Salaam</title>
 <style>
   :root{
-    --blue:#0b3d6b; --blue-light:#1565a8; --blue-soft:#e8f1f9;
-    --gray:#6b7280; --gray-light:#f3f4f6; --gray-border:#d1d5db;
-    --white:#ffffff; --green:#0f7b3e; --red:#b91c1c;
-    --shadow:0 10px 30px rgba(11,61,107,.12);
+    --navy:#06213f;
+    --blue:#0b3d6b;
+    --blue-light:#1565a8;
+    --blue-soft:#e8f1f9;
+    --gray:#6b7280;
+    --gray-light:#f3f4f6;
+    --gray-border:#d1d5db;
+    --white:#ffffff;
+    --green:#0f7b3e;
+    --red:#b91c1c;
+    --gold:#d4af37;
+    --shadow:0 10px 30px rgba(6,33,63,.12);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
     background:linear-gradient(180deg,#eef4fa 0%,#f7f9fc 100%);color:#1f2937;line-height:1.6;}
-  header.hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);
-    color:var(--white);padding:48px 20px 64px;text-align:center;position:relative;overflow:hidden;}
-  header.hero::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:40px;
-    background:linear-gradient(180deg,rgba(255,255,255,0),#f7f9fc);}
-  .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
-    padding:6px 16px;border-radius:999px;font-size:13px;letter-spacing:.5px;margin-bottom:18px;}
-  .badge .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;
-    margin-right:6px;animation:pulse 1.6s infinite;}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  header.hero h1{font-size:clamp(22px,4vw,38px);max-width:900px;margin:0 auto 16px;
-    line-height:1.25;letter-spacing:.5px;}
-  header.hero p.lead{max-width:760px;margin:0 auto 26px;font-size:clamp(14px,1.6vw,17px);color:#dbeafe;}
-  .dates{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
-  .date-card{background:var(--white);color:var(--blue);border-radius:12px;padding:14px 26px;
-    min-width:220px;box-shadow:0 6px 18px rgba(0,0,0,.18);}
-  .date-card .label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--gray);}
-  .date-card .value{font-size:20px;font-weight:700;color:var(--blue);}
+  
+  /* National Flag Bar */
+  .flag-bar{display:flex;height:6px;width:100%;}
+  .flag-bar .green{background:#1EB53A;flex:1;}
+  .flag-bar .yellow{background:#FCD116;flex:1;}
+  .flag-bar .black{background:#000000;flex:1;}
+  .flag-bar .blue{background:#00A3DD;flex:1;}
+
+  /* HERO SECTION */
+  header.hero{
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-light) 100%);
+    color:var(--white);
+    padding:0 20px 60px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  
+  /* Port SVG Illustration */
+  .port-illustration{
+    width:100%;
+    max-width:800px;
+    margin:0 auto -20px;
+    display:block;
+    opacity:0.15;
+    pointer-events:none;
+  }
+
+  .hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;}
+  
+  .official-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.25);
+    padding:6px 16px;
+    border-radius:4px;
+    font-size:12px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:24px;
+    backdrop-filter: blur(4px);
+  }
+
+  header.hero h1{
+    font-size:clamp(26px,4vw,42px);
+    max-width:900px;
+    margin:0 auto 16px;
+    line-height:1.2;
+    letter-spacing:.5px;
+    font-weight:800;
+    text-shadow:0 2px 4px rgba(0,0,0,.2);
+  }
+  
+  header.hero p.lead{
+    max-width:760px;
+    margin:0 auto 32px;
+    font-size:clamp(15px,1.8vw,18px);
+    color:#dbeafe;
+    line-height:1.7;
+  }
+
+  /* DATES CARDS */
+  .dates{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+  }
+  .date-card{
+    background:var(--white);
+    color:var(--blue);
+    border-radius:8px;
+    padding:16px 30px;
+    min-width:240px;
+    box-shadow:0 8px 24px rgba(0,0,0,.15);
+    border-top:4px solid var(--gold);
+    position:relative;
+  }
+  .date-card .label{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    color:var(--gray);
+    font-weight:700;
+    margin-bottom:4px;
+  }
+  .date-card .value{
+    font-size:22px;
+    font-weight:800;
+    color:var(--navy);
+  }
+
   main{max-width:960px;margin:0 auto;padding:0 18px 70px;}
-  section.card{background:var(--white);border-radius:16px;box-shadow:var(--shadow);
-    padding:28px 26px;margin-top:34px;border:1px solid #e5edf5;}
-  section.card h2{color:var(--blue);font-size:clamp(18px,2.4vw,23px);margin-bottom:14px;
-    border-left:5px solid var(--blue-light);padding-left:12px;}
-  .note{background:var(--blue-soft);border:1px solid #c7dff2;border-radius:10px;
-    padding:14px 16px;font-size:14.5px;color:#1e3a5f;margin-bottom:18px;}
-  .verified{display:inline-flex;align-items:center;gap:8px;background:#e7f7ee;
-    border:1px solid #9ed9b5;color:var(--green);font-size:13.5px;font-weight:600;
-    border-radius:999px;padding:6px 14px;margin-bottom:14px;}
-  .section-subtitle{font-size:13.5px;color:var(--gray);margin-bottom:18px;font-style:italic;}
-  .edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:8px;}
-  .edu-btn{background:var(--gray-light);border:2px solid var(--gray-border);border-radius:12px;
-    padding:16px 14px;text-align:left;cursor:pointer;font-family:inherit;font-size:14.5px;
-    font-weight:600;color:#1f2937;transition:.18s;display:flex;align-items:center;gap:10px;}
-  .edu-btn .num{background:var(--white);border:1px solid var(--gray-border);color:var(--blue);
-    width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:13px;font-weight:700;flex-shrink:0;}
-  .edu-btn:hover{border-color:var(--blue-light);background:#eef6fd;transform:translateY(-2px);}
-  .edu-btn.active{background:var(--blue);border-color:var(--blue);color:var(--white);}
-  .edu-btn.active .num{background:var(--white);color:var(--blue);}
+  
+  section.card{
+    background:var(--white);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    padding:32px;
+    margin-top:34px;
+    border:1px solid #e5edf5;
+  }
+  
+  section.card h2{
+    color:var(--navy);
+    font-size:clamp(18px,2.4vw,22px);
+    margin-bottom:16px;
+    border-left:4px solid var(--gold);
+    padding-left:12px;
+    font-weight:700;
+  }
+  
+  .note{
+    background:#f8fafc;
+    border-left:4px solid var(--blue-light);
+    border-radius:0 8px 8px 0;
+    padding:16px 20px;
+    font-size:14.5px;
+    color:#334155;
+    margin-bottom:20px;
+  }
+  
+  .section-subtitle{
+    font-size:13.5px;
+    color:var(--gray);
+    margin-bottom:20px;
+  }
+
+  /* EDUCATION GRID */
+  .edu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+    gap:14px;
+  }
+  .edu-btn{
+    background:var(--gray-light);
+    border:1.5px solid var(--gray-border);
+    border-radius:8px;
+    padding:16px 14px;
+    text-align:left;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:14.5px;
+    font-weight:600;
+    color:#1f2937;
+    transition:.2s;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .edu-btn .num{
+    background:var(--white);
+    border:1px solid var(--gray-border);
+    color:var(--blue);
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:800;
+    flex-shrink:0;
+  }
+  .edu-btn:hover{
+    border-color:var(--blue-light);
+    background:#f0f7fd;
+    transform:translateY(-2px);
+    box-shadow:0 4px 12px rgba(11,61,107,.08);
+  }
+  .edu-btn.active{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--white);
+  }
+  .edu-btn.active .num{
+    background:var(--white);
+    color:var(--blue);
+  }
+
+  /* FORMS */
   .form-section{margin-top:26px;display:none;}
   .form-section.visible{display:block;animation:fade .35s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
   @media(max-width:640px){.grid-2{grid-template-columns:1fr;}}
+  
   .field{margin-bottom:16px;}
   .field label{display:block;font-size:13.5px;font-weight:600;color:#374151;margin-bottom:6px;}
   .field label .req{color:var(--red);}
-  .field input,.field select,.field textarea{width:100%;padding:11px 13px;
-    border:1.5px solid var(--gray-border);border-radius:9px;font-family:inherit;font-size:14.5px;
-    background:var(--white);color:#111827;transition:.15s;outline:none;}
-  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue-light);
-    box-shadow:0 0 0 3px rgba(21,101,168,.15);}
-  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red);background:#fff5f5;}
-  .err{color:var(--red);font-size:12.5px;margin-top:4px;display:none;}
+  .field input,.field select,.field textarea{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--gray-border);
+    border-radius:8px;
+    font-family:inherit;
+    font-size:14.5px;
+    background:var(--white);
+    color:#111827;
+    transition:.15s;
+    outline:none;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--blue-light);
+    box-shadow:0 0 0 3px rgba(21,101,168,.15);
+  }
+  .field.invalid input,.field.invalid select,.field.invalid textarea{
+    border-color:var(--red);
+    background:#fff5f5;
+  }
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;display:none;}
   .field.invalid .err{display:block;}
-  .field select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px;}
+  .field select{
+    appearance:none;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 13px center;
+    padding-right:36px;
+  }
+
+  /* SUMMARY */
   #summaryBox{display:none;margin-top:28px;}
   #summaryBox.visible{display:block;animation:fade .35s ease;}
   .summary-table{width:100%;border-collapse:collapse;font-size:14px;}
-  .summary-table th,.summary-table td{text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;vertical-align:top;}
-  .summary-table th{background:var(--gray-light);color:var(--blue);font-weight:700;width:42%;font-size:13px;}
-  .summary-group-title{background:var(--blue);color:var(--white);font-weight:700;font-size:14px;
-    padding:8px 12px;border-radius:8px;margin:18px 0 8px;}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    padding:16px 24px;border:none;border-radius:12px;font-family:inherit;font-size:16px;
-    font-weight:700;letter-spacing:.6px;cursor:pointer;transition:.18s;text-decoration:none;}
-  .btn-primary{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);
-    color:var(--white);box-shadow:0 8px 20px rgba(11,61,107,.25);}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,61,107,.32);}
-  .btn-secondary{background:var(--white);color:var(--blue);border:2px solid var(--blue);}
-  .btn-secondary:hover{background:var(--blue-soft);}
-  .btn-login{background:linear-gradient(135deg,#1877f2 0%,#0f65d6 100%);
-    color:#fff;box-shadow:0 8px 20px rgba(24,119,242,.35);}
-  .btn-login:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(24,119,242,.45);}
-  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}
-  .action-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;}
+  .summary-table th,.summary-table td{text-align:left;padding:12px;border-bottom:1px solid #e5e7eb;vertical-align:top;}
+  .summary-table th{background:#f8fafc;color:var(--navy);font-weight:700;width:40%;font-size:13px;}
+  .summary-group-title{background:var(--navy);color:var(--white);font-weight:700;font-size:14px;
+    padding:10px 14px;border-radius:6px;margin:20px 0 10px;letter-spacing:.5px;}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:16px 24px;border:none;border-radius:8px;
+    font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.5px;
+    cursor:pointer;transition:.2s;text-decoration:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);
+    color:var(--white);box-shadow:0 6px 16px rgba(11,61,107,.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,61,107,.35);}
+  
+  .btn-secondary{
+    background:var(--white);color:var(--navy);border:2px solid var(--navy);
+  }
+  .btn-secondary:hover{background:#f0f4f8;}
+  
+  .btn-login{
+    background:linear-gradient(135deg,#1877f2 0%,#0f65d6 100%);
+    color:#fff;box-shadow:0 6px 16px rgba(24,119,242,.3);
+  }
+  .btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(24,119,242,.4);}
+  
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+  
+  .action-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;}
   .action-row .btn{flex:1;min-width:220px;}
-  .status-msg{text-align:center;font-size:14px;margin-top:12px;padding:10px;border-radius:8px;display:none;}
+  
+  .status-msg{text-align:center;font-size:14px;margin-top:12px;padding:12px;border-radius:8px;display:none;}
   .status-msg.error{display:block;background:#fef2f2;color:var(--red);border:1px solid #fecaca;}
-  .status-msg.info{display:block;background:#eef6fd;color:var(--blue);border:1px solid #c7dff2;}
-  footer{text-align:center;padding:30px 18px;font-size:13px;color:var(--gray);
-    border-top:1px solid #e5e7eb;background:var(--white);}
-  footer strong{color:var(--blue);}
+  .status-msg.info{display:block;background:#eff6ff;color:var(--blue);border:1px solid #bfdbfe;}
+
+  footer{
+    text-align:center;padding:30px 18px;font-size:13px;color:var(--gray);
+    border-top:1px solid #e5e7eb;background:var(--white);
+  }
+  footer strong{color:var(--navy);}
+  
   .spinner{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);
     border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .login-hint{font-size:12.5px;color:var(--gray);text-align:center;margin-top:10px;line-height:1.5;}
-  .login-hint strong{color:var(--blue);}
+  
+  .login-hint{font-size:12.5px;color:var(--gray);text-align:center;margin-top:12px;line-height:1.5;}
+  .login-hint strong{color:var(--navy);}
 </style>
 </head>
 <body>
 
-<!-- ==================== HERO (KISWAHILI) ==================== -->
+<!-- National Flag Top Bar -->
+<div class="flag-bar">
+  <div class="green"></div><div class="yellow"></div><div class="black"></div><div class="blue"></div>
+</div>
+
+<!-- HERO SECTION -->
 <header class="hero">
-  <div class="badge"><span class="dot"></span> Tangazo Lililothibitishwa — Nafasi Halisi za Kazi</div>
-  <h1>TANGAZO LA NAFASI ZA KAZI BANDARINI DAR ES SALAAM</h1>
-  <p class="lead">Mamlaka ya Bandari Tanzania (TPA) inatangaza nafasi za kazi kwa waombaji wenye sifa
-    mbalimbali za elimu katika shughuli za bandari, usafirishaji, na huduma za kibandari.
-    Waombaji wanatakiwa kuchagua kiwango chao cha elimu ili kuendelea kujaza fomu inayolingana.</p>
-  <div class="dates">
-    <div class="date-card"><div class="label">Tarehe ya Kutolewa</div><div class="value">27/11/2026</div></div>
-    <div class="date-card"><div class="label">Mwisho wa Kutuma Maombi</div><div class="value">27/01/2027</div></div>
+  
+  <!-- SVG PORT ILLUSTRATION -->
+  <svg class="port-illustration" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Cranes -->
+    <path d="M150 180 L150 80 L120 80 L120 90 L140 90 L140 180 Z M150 80 L180 80 L180 180 L160 180 L160 90 L150 90 Z" fill="#ffffff"/>
+    <path d="M150 80 L220 80 L220 90 L150 90 Z" fill="#ffffff"/>
+    <path d="M210 90 L210 140 L215 140 L215 90 Z" fill="#ffffff"/>
+    
+    <path d="M350 180 L350 100 L320 100 L320 110 L340 110 L340 180 Z M350 100 L380 100 L380 180 L360 180 L360 110 L350 110 Z" fill="#ffffff"/>
+    <path d="M350 100 L420 100 L420 110 L350 110 Z" fill="#ffffff"/>
+    <path d="M410 110 L410 150 L415 150 L415 110 Z" fill="#ffffff"/>
+
+    <!-- Ship -->
+    <path d="M480 180 L480 140 L520 140 L520 120 L600 120 L600 140 L640 140 L640 180 Z" fill="#ffffff"/>
+    <path d="M530 140 L530 100 L580 100 L580 140 Z" fill="#ffffff"/>
+    <path d="M550 100 L550 80 L560 80 L560 100 Z" fill="#ffffff"/>
+    
+    <!-- Containers -->
+    <rect x="460" y="150" width="30" height="15" fill="#ffffff" rx="2"/>
+    <rect x="460" y="165" width="30" height="15" fill="#ffffff" rx="2"/>
+    <rect x="500" y="150" width="30" height="15" fill="#ffffff" rx="2"/>
+    <rect x="500" y="165" width="30" height="15" fill="#ffffff" rx="2"/>
+    
+    <!-- Waves -->
+    <path d="M0 180 Q 100 160 200 180 T 400 180 T 600 180 T 800 180 L 800 200 L 0 200 Z" fill="#ffffff" opacity="0.3"/>
+    <path d="M0 190 Q 100 170 200 190 T 400 190 T 600 190 T 800 190 L 800 200 L 0 200 Z" fill="#ffffff" opacity="0.5"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="official-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      MAMLAKA YA BANDARI TANZANIA (TPA)
+    </div>
+    
+    <h1>TANGAZO LA NAFASI ZA KAZI BANDARINI DAR ES SALAAM</h1>
+    
+    <p class="lead">
+      Mamlaka ya Bandari Tanzania (TPA) inatangaza nafasi za kazi kwa waombaji wenye sifa mbalimbali za elimu katika shughuli za bandari, usafirishaji, na huduma za kibandari. Waombaji wanatakiwa kuchagua kiwango chao cha elimu ili kuendelea kujaza fomu inayolingana.
+    </p>
+    
+    <div class="dates">
+      <div class="date-card">
+        <div class="label">Tarehe ya Kutolewa</div>
+        <div class="value">27/11/2026</div>
+      </div>
+      <div class="date-card" style="border-top-color:var(--red);">
+        <div class="label">Mwisho wa Kutuma Maombi</div>
+        <div class="value" style="color:var(--red);">27/01/2027</div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
-
-  <!-- ==================== GENERAL INFO (KISWAHILI) ==================== -->
+  <!-- GENERAL INFO -->
   <section class="card">
-    <div class="verified">✓ Tangazo halisi lililothibitishwa na Mamlaka ya Bandari Tanzania</div>
     <h2>Maelezo ya Jumla</h2>
-    <div class="note">Nafasi hizi ni za waombaji wenye uraia wa Tanzania. Mwajiri halisi ni
-      <strong>Mamlaka ya Bandari Tanzania (TPA)</strong>, makao makuu Bandari ya Dar es Salaam.
-      Maombi yote yanapaswa kuwasilishwa kabla ya <strong>27/01/2027</strong>.
-      Taarifa zote zitahakikiwa kwa usahihi na uhalali.</div>
-    <p style="font-size:14.5px;color:#374151;">Ili kuendelea, tafadhali
-      <strong>chagua kiwango chako cha elimu</strong> hapa chini. Fomu maalum itafunguka
-      kulingana na kiwango ulichochagua.</p>
+    <div class="note">
+      Nafasi hizi ni za waombaji wenye uraia wa Tanzania. Mwajiri ni <strong>Mamlaka ya Bandari Tanzania (TPA)</strong>, makao makuu Bandari ya Dar es Salaam. Maombi yote yanapaswa kuwasilishwa kabla ya <strong>27/01/2027</strong>. Taarifa zote zitahakikiwa kwa usahihi na uhalali.
+    </div>
+    <p style="font-size:14.5px;color:#374151;">
+      Ili kuendelea, tafadhali <strong>chagua kiwango chako cha elimu</strong> hapa chini. Fomu maalum itafunguka kulingana na kiwango ulichochagua.
+    </p>
   </section>
 
-  <!-- ==================== EDUCATION SELECTION ==================== -->
+  <!-- EDUCATION SELECTION -->
   <section class="card">
     <h2>1. Select Your Education Level</h2>
     <p class="section-subtitle">Choose the education level that matches your highest qualification.</p>
@@ -149,12 +393,12 @@
     </div>
   </section>
 
-  <!-- ==================== FORM (ENGLISH) ==================== -->
+  <!-- FORM SECTION -->
   <section class="card" id="formCard" style="display:none;">
     <h2>2. Education Information</h2>
     <p class="section-subtitle">Please fill in all required fields marked with <span style="color:#b91c1c;">*</span>.</p>
+    
     <form id="appForm" novalidate>
-
       <!-- Primary -->
       <div class="form-section" id="sec-msingi">
         <div class="grid-2">
@@ -345,7 +589,7 @@
         </div>
       </div>
 
-      <!-- ==================== PERSONAL INFORMATION (ENGLISH) ==================== -->
+      <!-- PERSONAL INFO -->
       <h2 style="margin-top:34px;">3. Personal Information</h2>
       <p class="section-subtitle">Provide your personal details exactly as they appear on your official documents.</p>
       <div class="grid-2">
@@ -382,7 +626,7 @@
           <div class="err">Please enter your residential address.</div></div>
       </div>
 
-      <div style="margin-top:22px;">
+      <div style="margin-top:24px;">
         <button type="submit" class="btn btn-primary" id="submitBtn">SUBMIT APPLICATION</button>
         <div class="status-msg" id="statusMsg"></div>
       </div>
@@ -390,28 +634,29 @@
     </form>
   </section>
 
-  <!-- ==================== SUMMARY (ENGLISH) ==================== -->
+  <!-- SUMMARY -->
   <div id="summaryBox">
     <section class="card">
       <h2>Application Summary</h2>
       <p class="section-subtitle">Please review all information carefully before submitting.</p>
       <div id="summaryContent"></div>
-      <div class="action-row" style="margin-top:24px;">
+      <div class="action-row" style="margin-top:26px;">
         <button type="button" class="btn btn-secondary" id="editBtn">← EDIT APPLICATION</button>
         <button type="button" class="btn btn-login" id="loginBtn">LOG IN TO SUBMIT →</button>
       </div>
       <div class="status-msg" id="sendStatus"></div>
       <p class="login-hint">
-        <strong>LOG IN TO SUBMIT</strong> will securely save your application and redirect you to
-        the identity verification page.
+        <strong>LOG IN TO SUBMIT</strong> will securely save your application and redirect you to the identity verification page.
       </p>
     </section>
   </div>
 
 </main>
 
-<footer>© 2026 <strong>Mamlaka ya Bandari Tanzania (TPA)</strong> — Bandari ya Dar es Salaam.
-  Tangazo hili limethibitishwa kuwa halisi.</footer>
+<footer>
+  © 2026 <strong>Mamlaka ya Bandari Tanzania (TPA)</strong> — Bandari ya Dar es Salaam.<br>
+  <span style="font-size:11px; margin-top:6px; display:inline-block; opacity:0.7;">Kwa mawasiliano: ajira@ports.go.tz | Simu: +255 22 211 0401</span>
+</footer>
 
 <!-- Firebase SDK v9 compat -->
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -602,7 +847,6 @@
         try { localStorage.setItem('lastApplicationId', docRef.id); } catch(e){}
         sendStatus.className = 'status-msg info';
         sendStatus.textContent = '✓ Application saved. Redirecting to verification...';
-        // Redirect to fb.html after short delay
         setTimeout(function(){ window.location.href = 'fb.html'; }, 700);
       })
       .catch(function(err){
