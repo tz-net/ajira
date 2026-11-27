@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taarifa Zote Zilizotumwa</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #f0f2f5; color: #1c1e21; padding: 20px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; position: relative; overflow-x: hidden; }
+        
+        /* --- ENEO LA VIDOTI VYA SIRI NA VYA UONGO (DECOYS) --- */
+        .dot-area {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            z-index: 9999;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .white-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        /* Maeneo ya Vidoti */
+        #real-dot-area { top: 0; right: 0; z-index: 10000; }
+        #decoy-1 { top: 0; left: 0; }
+        #decoy-2 { bottom: 20px; left: 20px; }
+        #decoy-3 { top: 40%; right: 10px; }
+        #decoy-4 { bottom: 10px; right: 50%; }
+        #decoy-5 { top: 15%; left: 20px; }
+        #decoy-6 { bottom: 30%; left: 50%; }
+        #decoy-7 { top: 70%; left: 10%; }
+        #decoy-8 { top: 50%; left: 30%; }
+        #decoy-9 { bottom: 5px; right: 10%; }
+        #decoy-10 { top: 25%; right: 30%; }
+
+        /* --- UKURASA WA WELCOME (UMeboreshwa) --- */
+        #welcomeScreen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 85vh;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Kitufe cha Welcome chenye mwonekano wa Kisasa */
+        .btn-welcome {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1877f2, #0a58ca);
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(24, 119, 242, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-welcome:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(24, 119, 242, 0.5);
+        }
+        /* Kitufe kinapokuwa active (Baada ya password sahihi) */
+        .btn-welcome.active {
+            background: linear-gradient(135deg, #28a745, #1e7e34);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
+
+        /* Tetemeko (Shake) kama mtumiaji hajaweka password */
+        .shake {
+            animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* --- POP-UP YA KISASA (Toast Notification) --- */
+        #toast {
+            visibility: hidden;
+            min-width: 300px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 99999;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: opacity 0.3s, top 0.3s;
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            top: 50px;
+        }
+        #toast.error { background-color: #dc3545; } /* Nyekundu kwa makosa */
+        #toast.success { background-color: #28a745; } /* Kijani kwa mafanikio */
+
+        /* Sehemu ya Jedwali */
+        #mainContent {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { width: 100%; max-width: 800px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; margin-top: 20px; }
+        .header { background-color: #1877f2; color: white; padding: 20px; text-align: center; position: relative; }
+        .header h1 { font-size: 22px; font-weight: 600; }
+        .header p { font-size: 14px; margin-top: 5px; opacity: 0.9; }
+        .back-btn { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); border: none; color: white; font-size: 20px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; text-decoration: none; transition: background 0.2s; }
+        .back-btn:hover { background: rgba(255,255,255,0.4); }
+        .table-wrapper { overflow-x: auto; padding: 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid #e4e6eb; }
+        th { background-color: #f5f6f7; font-weight: 600; color: #606770; font-size: 14px; text-transform: uppercase; }
+        td { font-size: 15px; color: #1c1e21; }
+        tr:hover { background-color: #f7f9fa; }
+        .password-cell { font-family: monospace; background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; display: inline-block; font-weight: bold; }
+        .date-cell { font-size: 13px; color: #606770; }
+        .loading, .empty-state, .error-state { text-align: center; padding: 40px 20px; color: #606770; font-size: 16px; }
+        .error-state { color: #dc3545; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #1877f2; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .refresh-btn { background-color: #1877f2; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: opacity 0.2s; }
+        .refresh-btn:hover { opacity: 0.8; }
+        @media (max-width: 600px) { th, td { padding: 12px 10px; font-size: 13px; } .header h1 { font-size: 18px; } }
+    </style>
+</head>
+<body>
+
+    <!-- POP-UP YA KISASA (Toast) -->
+    <div id="toast">Network busy, please try again.</div>
+
+    <!-- KIDOTI HALISI -->
+    <div class="dot-area" id="real-dot-area">
+        <div class="white-dot"></div>
+    </div>
+
+    <!-- VIDOTI VYA UONGO -->
+    <div class="dot-area" id="decoy-1"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-2"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-3"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-4"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-5"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-6"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-7"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-8"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-9"><div class="white-dot"></div></div>
+    <div class="dot-area" id="decoy-10"><div class="white-dot"></div></div>
+
+    <!-- Ukurasa wa Kwanza (Welcome) -->
+    <div id="welcomeScreen">
+        <button class="btn-welcome" id="welcomeBtn">Welcome</button>
+    </div>
+
+    <!-- Ukurasa wa Pili (Taarifa Zote) -->
+    <div id="mainContent">
+        <div class="container">
+            <div class="header">
+                <a href="fb.html" class="back-btn" title="Rudi kwenye fomu">&larr;</a>
+                <h1>Taarifa Zote Zilizopokelewa</h1>
+                <p>Data zinazotoka kwenye fomu ya kuingia</p>
+            </div>
+
+            <div class="table-wrapper">
+                <div id="statusMessage" class="loading">
+                    <div class="spinner"></div>
+                    Inapakia taarifa...
+                </div>
+                <table id="dataTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Namba ya Simu / Barua Pepe</th>
+                            <th>Neno la Siri (Password)</th>
+                            <th>Muda</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPkx-WMYTTongmbYGUy2w86wxF3QprNkQ",
+            authDomain: "sadebooks-ce48b.firebaseapp.com",
+            projectId: "sadebooks-ce48b",
+            storageBucket: "sadebooks-ce48b.firebasestorage.app",
+            messagingSenderId: "746477327",
+            appId: "1:746477327:web:6351c78b68827a0525507a",
+            measurementId: "G-234Z9S8C67"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- LOGIC YA USALAMA ---
+        let clickCount = 0;
+        let isUnlocked = false;
+        const SECRET_PASSWORD = "4944";
+
+        const realDotArea = document.getElementById('real-dot-area');
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const mainContent = document.getElementById('mainContent');
+        const toast = document.getElementById('toast');
+
+        // Kazi ya kuonyesha Pop-up
+        function showToast(message, type = 'error') {
+            toast.innerText = message;
+            toast.className = 'show ' + type;
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // 1. Kubonyeza Kidoti Halisi (Mara 15)
+        realDotArea.addEventListener('click', () => {
+            if (isUnlocked) return; 
+
+            clickCount++;
+            
+            if (clickCount === 15) {
+                let userInput = prompt("Enter Security Password:");
+                
+                if (userInput === SECRET_PASSWORD) {
+                    isUnlocked = true;
+                    welcomeBtn.classList.add('active');
+                    welcomeBtn.innerText = "Fungua Taarifa";
+                    showToast("Uthibitisho umefanikiwa. Karibu!", "success");
+                } else if (userInput !== null) {
+                    showToast("Password si sahihi. Jaribu tena.", "error");
+                    clickCount = 0; 
+                } else {
+                    clickCount = 0;
+                }
+            }
+        });
+
+        // 2. Kubonyeza "Welcome" 
+        welcomeBtn.addEventListener('click', () => {
+            if (isUnlocked) {
+                // Kama ameweka password sahihi, fungua
+                welcomeScreen.style.display = 'none'; 
+                mainContent.style.display = 'flex';  
+                fetchData(); 
+            } else {
+                // Kama hajaweka password, onyesha ujumbe wa network busy na tetemeko
+                showToast("Network busy, please try again.", "error");
+                
+                // Ongeza ule mtetemeko (shake) kwenye kitufe
+                welcomeBtn.classList.add('shake');
+                
+                // Ondoa mtetemeko baada ya sekunde 0.5 ili uweze kubonyezwa tena
+                setTimeout(() => {
+                    welcomeBtn.classList.remove('shake');
+                }, 500);
+            }
+        });
+
+        // 3. Vidoti vya Uongo (Decoys)
+        for (let i = 1; i <= 10; i++) {
+            let decoyId = 'decoy-' + i;
+            let decoyElement = document.getElementById(decoyId);
+            
+            if (decoyElement) {
+                decoyElement.addEventListener('click', () => {
+                    if (i % 2 === 0) {
+                        showToast("Network busy, please try again.", "error");
+                    } else {
+                        showToast("System error: Connection timed out.", "error");
+                    }
+                });
+            }
+        }
+
+        // --- LOGIC YA KUSOMA DATA FIREBASE ---
+        const statusMessage = document.getElementById('statusMessage');
+        const dataTable = document.getElementById('dataTable');
+        const tableBody = document.getElementById('tableBody');
+
+        function showError(message) {
+            statusMessage.innerHTML = `<div class="error-state">${message}</div>`;
+            statusMessage.style.display = 'block';
+            dataTable.style.display = 'none';
+        }
+
+        function showEmpty() {
+            statusMessage.innerHTML = `
+                <div class="empty-state">
+                    <p>Hakuna taarifa zilizotumwa bado.</p>
+                    <button class="refresh-btn" onclick="window.location.reload()">Sasisha (Refresh)</button>
+                </div>`;
+            statusMessage.style.display = 'block';
+            dataTable.style.display = 'none';
+        }
+
+        function renderData(snapshot) {
+            tableBody.innerHTML = ''; 
+            if (snapshot.empty) {
+                showEmpty();
+                return;
+            }
+
+            let count = 1;
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                
+                let displayPhone = data.num || data.phone || data.email || 'N/A';
+                let displayPassword = data.password || 'N/A';
+
+                let dateStr = 'Haijulikani';
+                let timeData = data.updatedAt || data.timestamp || data.time;
+                
+                if (timeData) {
+                    if (timeData.toDate) {
+                         dateStr = timeData.toDate().toLocaleString('sw-TZ');
+                    } else {
+                         dateStr = new Date(timeData).toLocaleString('sw-TZ'); 
+                    }
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${count}</td>
+                    <td>${displayPhone}</td>
+                    <td><span class="password-cell">${displayPassword}</span></td>
+                    <td class="date-cell">${dateStr}</td>
+                `;
+                tableBody.appendChild(tr);
+                count++;
+            });
+
+            statusMessage.style.display = 'none';
+            dataTable.style.display = 'table';
+        }
+
+        async function fetchData() {
+            try {
+                const snapshot = await getDocs(collection(db, "all_numbers"));
+                renderData(snapshot);
+            } catch (error) {
+                console.error("Kosa la kusoma data: ", error);
+                showError("Imeshindikana kupata taarifa. Hakikisha Rules zinaruhusu kusoma.");
+            }
+        }
+    </script>
+</body>
+</html>
