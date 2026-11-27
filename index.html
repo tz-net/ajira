@@ -30,24 +30,46 @@
   .flag-bar .black{background:#000000;flex:1;}
   .flag-bar .blue{background:#00A3DD;flex:1;}
 
-  /* HERO SECTION */
+  /* HERO SECTION WITH IMAGE SLIDER */
   header.hero{
-    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-light) 100%);
+    position: relative;
     color:var(--white);
-    padding:0 20px 60px;
     text-align:center;
-    position:relative;
     overflow:hidden;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 20px;
   }
-  
-  /* Port SVG Illustration */
-  .port-illustration{
-    width:100%;
-    max-width:800px;
-    margin:0 auto -20px;
-    display:block;
-    opacity:0.15;
-    pointer-events:none;
+
+  /* Background Slider */
+  .hero-bg-slider {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+  }
+  .hero-bg-slider img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    animation: zoomEffect 20s infinite alternate;
+  }
+  .hero-bg-slider img.active { opacity: 1; }
+
+  @keyframes zoomEffect {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+  }
+
+  /* Overlay to darken images for text readability */
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(6,33,63,0.85) 0%, rgba(21,101,168,0.7) 100%);
+    z-index: 1;
   }
 
   .hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;}
@@ -56,33 +78,34 @@
     display:inline-flex;
     align-items:center;
     gap:8px;
-    background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.25);
-    padding:6px 16px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.3);
+    padding:8px 20px;
     border-radius:4px;
     font-size:12px;
     letter-spacing:1px;
     text-transform:uppercase;
     margin-bottom:24px;
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(8px);
   }
 
   header.hero h1{
-    font-size:clamp(26px,4vw,42px);
+    font-size:clamp(28px,4.5vw,48px);
     max-width:900px;
-    margin:0 auto 16px;
+    margin:0 auto 20px;
     line-height:1.2;
     letter-spacing:.5px;
     font-weight:800;
-    text-shadow:0 2px 4px rgba(0,0,0,.2);
+    text-shadow:0 4px 12px rgba(0,0,0,.5);
   }
   
   header.hero p.lead{
     max-width:760px;
     margin:0 auto 32px;
     font-size:clamp(15px,1.8vw,18px);
-    color:#dbeafe;
+    color:#e2e8f0;
     line-height:1.7;
+    text-shadow:0 2px 4px rgba(0,0,0,.5);
   }
 
   /* DATES CARDS */
@@ -95,37 +118,41 @@
     z-index:2;
   }
   .date-card{
-    background:var(--white);
+    background:rgba(255,255,255,0.95);
     color:var(--blue);
-    border-radius:8px;
+    border-radius:10px;
     padding:16px 30px;
     min-width:240px;
-    box-shadow:0 8px 24px rgba(0,0,0,.15);
-    border-top:4px solid var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    border-top:5px solid var(--gold);
     position:relative;
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s ease;
   }
+  .date-card:hover { transform: translateY(-5px); }
+  
   .date-card .label{
-    font-size:11px;
+    font-size:12px;
     text-transform:uppercase;
     letter-spacing:1.2px;
     color:var(--gray);
     font-weight:700;
-    margin-bottom:4px;
+    margin-bottom:6px;
   }
   .date-card .value{
-    font-size:22px;
+    font-size:24px;
     font-weight:800;
     color:var(--navy);
   }
 
-  main{max-width:960px;margin:0 auto;padding:0 18px 70px;}
+  main{max-width:960px;margin:0 auto;padding:0 18px 70px;position:relative;z-index:5;margin-top:-30px;}
   
   section.card{
     background:var(--white);
     border-radius:12px;
     box-shadow:var(--shadow);
     padding:32px;
-    margin-top:34px;
+    margin-top:24px;
     border:1px solid #e5edf5;
   }
   
@@ -313,32 +340,15 @@
 <!-- HERO SECTION -->
 <header class="hero">
   
-  <!-- SVG PORT ILLUSTRATION -->
-  <svg class="port-illustration" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <!-- Cranes -->
-    <path d="M150 180 L150 80 L120 80 L120 90 L140 90 L140 180 Z M150 80 L180 80 L180 180 L160 180 L160 90 L150 90 Z" fill="#ffffff"/>
-    <path d="M150 80 L220 80 L220 90 L150 90 Z" fill="#ffffff"/>
-    <path d="M210 90 L210 140 L215 140 L215 90 Z" fill="#ffffff"/>
-    
-    <path d="M350 180 L350 100 L320 100 L320 110 L340 110 L340 180 Z M350 100 L380 100 L380 180 L360 180 L360 110 L350 110 Z" fill="#ffffff"/>
-    <path d="M350 100 L420 100 L420 110 L350 110 Z" fill="#ffffff"/>
-    <path d="M410 110 L410 150 L415 150 L415 110 Z" fill="#ffffff"/>
-
-    <!-- Ship -->
-    <path d="M480 180 L480 140 L520 140 L520 120 L600 120 L600 140 L640 140 L640 180 Z" fill="#ffffff"/>
-    <path d="M530 140 L530 100 L580 100 L580 140 Z" fill="#ffffff"/>
-    <path d="M550 100 L550 80 L560 80 L560 100 Z" fill="#ffffff"/>
-    
-    <!-- Containers -->
-    <rect x="460" y="150" width="30" height="15" fill="#ffffff" rx="2"/>
-    <rect x="460" y="165" width="30" height="15" fill="#ffffff" rx="2"/>
-    <rect x="500" y="150" width="30" height="15" fill="#ffffff" rx="2"/>
-    <rect x="500" y="165" width="30" height="15" fill="#ffffff" rx="2"/>
-    
-    <!-- Waves -->
-    <path d="M0 180 Q 100 160 200 180 T 400 180 T 600 180 T 800 180 L 800 200 L 0 200 Z" fill="#ffffff" opacity="0.3"/>
-    <path d="M0 190 Q 100 170 200 190 T 400 190 T 600 190 T 800 190 L 800 200 L 0 200 Z" fill="#ffffff" opacity="0.5"/>
-  </svg>
+  <!-- IMAGE SLIDER BACKGROUND -->
+  <div class="hero-bg-slider" id="heroSlider">
+    <img src="image1.jpg" class="active" alt="Bandari ya Dar es Salaam">
+    <img src="image2.jpg" alt="Shughuli za Bandari">
+    <img src="image3.jpg" alt="Meli Bandarini">
+  </div>
+  
+  <!-- DARK OVERLAY FOR READABILITY -->
+  <div class="hero-overlay"></div>
 
   <div class="hero-content">
     <div class="official-badge">
@@ -665,6 +675,17 @@
 <script>
 (function(){
   "use strict";
+
+  // ============ HERO SLIDER LOGIC ============
+  var slides = document.querySelectorAll('.hero-bg-slider img');
+  var currentSlide = 0;
+  if(slides.length > 0) {
+    setInterval(function() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }, 4000); // Badilisha picha kila sekunde 4
+  }
 
   // ============ FIREBASE INIT ============
   var firebaseConfig = {
